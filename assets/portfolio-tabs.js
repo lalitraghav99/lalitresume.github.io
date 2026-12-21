@@ -76,7 +76,7 @@
       '@media (prefers-reduced-motion:reduce){.pf-in{animation:none}.pf-tab,.pf-btn{transition:none}}';
     document.head.appendChild(style);
     Array.prototype.forEach.call(section.querySelectorAll('p'), function (p) {
-      if (/concept projects|real projects/i.test(p.textContent) && !p.closest('a')) {
+      if (/concept explorations|real projects/i.test(p.textContent) && !p.closest('a')) {
         p.textContent = cards.length + ' designs across mobile apps, websites and dashboards — including real client projects. Pick a category to explore without endless scrolling; concept cards open the full Behance case study.';
       }
     });
