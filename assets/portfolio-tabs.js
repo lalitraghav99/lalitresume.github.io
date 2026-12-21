@@ -1,30 +1,46 @@
 /* Portfolio category tabs + full Behance design list.
    Keeps the existing cards and design; adds the remaining Behance
    projects, category tabs and a show-more limit so the section
-   does not turn into one long scroll. */
+   does not turn into one long scroll. All work is presented the
+   same way, grouped only by type: apps, websites, dashboards. */
 (function () {
   'use strict';
   var CDN = 'https://mir-s3-cdn-cf.behance.net/projects/808/';
   var GALLERY = 'https://www.behance.net/gallery/';
   var NEW_PROJECTS = [
-    ['GlowKart — Beauty App', 'Concept · Mobile App', 'app', 'Skincare shopping flow with a shade finder, routine builder and easy re-order.', '260288737/GlowKartBeautyAppUIUXConceptDesign', '764063260288737.Y3JvcCwxMDA3LDc4OCwxOTcsMA.jpg'],
-    ['FreshMart — Grocery App', 'Concept · Mobile App', 'app', 'Grocery browsing, a smart basket and slot-based delivery checkout.', '260288467/FreshMartGroceryAppUIUXConceptDesign', '203fb9260288467.Y3JvcCwxNDcyLDExNTIsMjg4LDA.jpg'],
-    ['SalonStyle — Salon Booking App', 'Concept · Mobile App', 'app', 'Service menu, stylist picker and appointment booking in a few taps.', '260243635/SalonStyle-Salon-Booking-App-UI-Design-(Concept)', '67f0da260243635.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
-    ['DriveRent — Car Rental App', 'Concept · Mobile App', 'app', 'Car search, price comparison and booking with clear pickup details.', '260243827/DriveRent-Car-Rental-App-UI-Design-(Concept)', '0e2c39260243827.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
-    ['TaskFlow — Productivity App', 'Concept · Mobile App', 'app', 'Tasks, priorities and daily planning with a calm, focused home screen.', '260243913/TaskFlow-Productivity-App-UI-Design-(Concept)', '1493c1260243913.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
-    ['AgriFresh — Farm Market App', 'Concept · Mobile App', 'app', 'Farm-to-home produce marketplace with farmer stories and seasonal picks.', '260243987/AgriFresh-Farm-Market-App-UI-Design-(Concept)', 'f10cf9260243987.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
-    ['HomeNest — Real Estate Website', 'Concept · Website', 'web', 'Property search, filters and detail pages designed to book site visits.', '260288807/HomeNestRealEstateWebsiteUIUXConceptDesign', '52dc9f260288807.Y3JvcCwxNDcyLDExNTIsMjg4LDA.jpg'],
-    ['EventBook — Event Tickets Website', 'Concept · Website', 'web', 'Event discovery, seat selection and a fast ticket checkout flow.', '260243577/EventBook-Event-Ticket-Website-UI-Design-(Concept)', 'ecff10260243577.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
-    ['RecipeBox — Recipe Website', 'Concept · Website', 'web', 'Recipe discovery with ingredients, steps and a cook-mode friendly layout.', '260243871/RecipeBox-Recipe-Website-UI-Design-(Concept)', '74f9a7260243871.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
-    ['CasaDecor — Interior Website', 'Concept · Website', 'web', 'Interior collections and room ideas in a warm, editorial layout.', '260244019/CasaDecor-Interior-Website-UI-Design-(Concept)', '8564e0260244019.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
-    ['LogiTrack — Logistics Dashboard', 'Concept · Dashboard', 'dashboard', 'Shipment tracking, fleet status and alerts in one operations view.', '260288865/LogiTrackLogisticsDashboardUIUXConceptDesign', '1df91f260288865.Y3JvcCwxNDcyLDExNTIsMjg4LDA.jpg'],
-    ['CryptoDash — Crypto Dashboard', 'Concept · Dashboard', 'dashboard', 'Portfolio, live prices and market movers in a clear dark dashboard.', '260243945/CryptoDash-Crypto-Dashboard-UI-Design-(Concept)', '5e2a75260243945.Y3JvcCwxNDcyLDExNTIsMCww.jpg']
+    ['GlowKart — Beauty App', 'Mobile App', 'app', 'Skincare shopping flow with a shade finder, routine builder and easy re-order.', '260288737/GlowKartBeautyAppUIUXConceptDesign', '764063260288737.Y3JvcCwxMDA3LDc4OCwxOTcsMA.jpg'],
+    ['FreshMart — Grocery App', 'Mobile App', 'app', 'Grocery browsing, a smart basket and slot-based delivery checkout.', '260288467/FreshMartGroceryAppUIUXConceptDesign', '203fb9260288467.Y3JvcCwxNDcyLDExNTIsMjg4LDA.jpg'],
+    ['SalonStyle — Salon Booking App', 'Mobile App', 'app', 'Service menu, stylist picker and appointment booking in a few taps.', '260243635/SalonStyle-Salon-Booking-App-UI-Design-(Concept)', '67f0da260243635.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
+    ['DriveRent — Car Rental App', 'Mobile App', 'app', 'Car search, price comparison and booking with clear pickup details.', '260243827/DriveRent-Car-Rental-App-UI-Design-(Concept)', '0e2c39260243827.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
+    ['TaskFlow — Productivity App', 'Mobile App', 'app', 'Tasks, priorities and daily planning with a calm, focused home screen.', '260243913/TaskFlow-Productivity-App-UI-Design-(Concept)', '1493c1260243913.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
+    ['AgriFresh — Farm Market App', 'Mobile App', 'app', 'Farm-to-home produce marketplace with farmer stories and seasonal picks.', '260243987/AgriFresh-Farm-Market-App-UI-Design-(Concept)', 'f10cf9260243987.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
+    ['HomeNest — Real Estate Website', 'Website', 'web', 'Property search, filters and detail pages designed to book site visits.', '260288807/HomeNestRealEstateWebsiteUIUXConceptDesign', '52dc9f260288807.Y3JvcCwxNDcyLDExNTIsMjg4LDA.jpg'],
+    ['EventBook — Event Tickets Website', 'Website', 'web', 'Event discovery, seat selection and a fast ticket checkout flow.', '260243577/EventBook-Event-Ticket-Website-UI-Design-(Concept)', 'ecff10260243577.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
+    ['RecipeBox — Recipe Website', 'Website', 'web', 'Recipe discovery with ingredients, steps and a cook-mode friendly layout.', '260243871/RecipeBox-Recipe-Website-UI-Design-(Concept)', '74f9a7260243871.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
+    ['CasaDecor — Interior Website', 'Website', 'web', 'Interior collections and room ideas in a warm, editorial layout.', '260244019/CasaDecor-Interior-Website-UI-Design-(Concept)', '8564e0260244019.Y3JvcCwxNDcyLDExNTIsMCww.jpg'],
+    ['LogiTrack — Logistics Dashboard', 'Dashboard', 'dashboard', 'Shipment tracking, fleet status and alerts in one operations view.', '260288865/LogiTrackLogisticsDashboardUIUXConceptDesign', '1df91f260288865.Y3JvcCwxNDcyLDExNTIsMjg4LDA.jpg'],
+    ['CryptoDash — Crypto Dashboard', 'Dashboard', 'dashboard', 'Portfolio, live prices and market movers in a clear dark dashboard.', '260243945/CryptoDash-Crypto-Dashboard-UI-Design-(Concept)', '5e2a75260243945.Y3JvcCwxNDcyLDExNTIsMCww.jpg']
   ];
-  var EXISTING = {'Nexora AI':'web','Forkful':'app','PayWise':'app','CareNest':'app','Wanderly':'app','Pixora':'web','Advance Wallet':'real','Game Dashboard':'dashboard','Multis Cloud':'real'};
-  var TABS = [['all','All designs'],['app','Mobile apps'],['web','Websites'],['dashboard','Dashboards'],['real','Real projects']];
+  var EXISTING = {'Nexora AI':'web','Forkful':'app','PayWise':'app','CareNest':'app','Wanderly':'app','Pixora':'web','Advance Wallet':'app','Game Dashboard':'dashboard','Multis Cloud':'web'};
+  var LABELS = {app:'Mobile App', web:'Website', dashboard:'Dashboard'};
+  var TABS = [['all','All designs'],['app','Mobile apps'],['web','Websites'],['dashboard','Dashboards']];
   var PAGE_SIZE = 6;
+  function cleanCard(card) {
+    var label = LABELS[card.dataset.category] || 'Design';
+    Array.prototype.forEach.call(card.querySelectorAll('span'), function (span, idx) {
+      if (idx === 0) { span.textContent = label; return; }
+      if (/concept|real work/i.test(span.textContent)) span.textContent = 'Case Study';
+    });
+    var desc = card.querySelector('p');
+    if (desc) {
+      desc.textContent = desc.textContent
+        .replace(/\s+concept\b/gi, '')
+        .replace(/\bconcept\s+/gi, '')
+        .replace(/\s{2,}/g, ' ');
+    }
+  }
   function init() {
-    var section = document.querySelector('#work');
+    var section = document.querySelector('#work, #portfolio, #projects');
     if (!section) {
       var hs = document.querySelectorAll('h2');
       for (var i = 0; i < hs.length; i++) {
@@ -40,6 +56,7 @@
       var title = card.querySelector('h3').textContent.trim();
       var key = Object.keys(EXISTING).filter(function (n) { return title.indexOf(n) === 0; })[0];
       card.dataset.category = key ? EXISTING[key] : 'app';
+      cleanCard(card);
     });
     NEW_PROJECTS.forEach(function (p) {
       var card = cards[0].cloneNode(true);
@@ -50,7 +67,7 @@
       img.src = CDN + p[5]; img.alt = p[0] + ' UI design cover'; img.loading = 'lazy'; img.removeAttribute('srcset');
       card.querySelector('h3').textContent = p[0];
       var desc = card.querySelector('p'); if (desc) desc.textContent = p[3];
-      var tags = ['UI/UX','Figma','Concept'], ti = 0;
+      var tags = ['UI/UX','Figma','Case Study'], ti = 0;
       Array.prototype.forEach.call(card.querySelectorAll('span'), function (span, idx) {
         if (idx === 0) { span.textContent = p[1]; return; }
         if (/view|case study/i.test(span.textContent)) { span.textContent = 'View on Behance \u2197'; return; }
@@ -76,8 +93,8 @@
       '@media (prefers-reduced-motion:reduce){.pf-in{animation:none}.pf-tab,.pf-btn{transition:none}}';
     document.head.appendChild(style);
     Array.prototype.forEach.call(section.querySelectorAll('p'), function (p) {
-      if (/concept explorations|real projects/i.test(p.textContent) && !p.closest('a')) {
-        p.textContent = cards.length + ' designs across mobile apps, websites and dashboards — including real client projects. Pick a category to explore without endless scrolling; concept cards open the full Behance case study.';
+      if (/concept explorations|real client/i.test(p.textContent) && !p.closest('a')) {
+        p.textContent = cards.length + ' designs across mobile apps, websites and dashboards. Pick a category to explore without endless scrolling; each card opens its full case study.';
       }
     });
     var tabBar = document.createElement('div');
