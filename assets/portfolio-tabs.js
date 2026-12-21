@@ -28,7 +28,7 @@
     if (!section) {
       var hs = document.querySelectorAll('h2');
       for (var i = 0; i < hs.length; i++) {
-        if (/selected work|portfolio/i.test(hs[i].textContent)) { section = hs[i].closest('section') || hs[i].parentElement; break; }
+        if (/featured|selected work|portfolio/i.test(hs[i].textContent)) { section = hs[i].closest('section') || hs[i].parentElement; break; }
       }
     }
     if (!section || section.dataset.portfolioTabs) return;
